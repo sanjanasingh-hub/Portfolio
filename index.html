@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanjana Singh — Business Automation & Dashboard Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0A0D14;
+    --bg2: #0F1320;
+    --bg3: #151A2B;
+    --card: #111827;
+    --border: #1E2A40;
+    --accent: #00D4FF;
+    --accent2: #7C3AED;
+    --accent3: #10B981;
+    --text: #E8EDF5;
+    --muted: #6B7A99;
+    --soft: #A0AABF;
+    --warn: #F59E0B;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10, 13, 20, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--soft); text-decoration: none; font-size: 0.875rem;
+    font-weight: 500; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 80px 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(124,58,237,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center; width: 100%;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 100px;
+    padding: 0.35rem 1rem;
+    font-size: 0.78rem; font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.3px;
+  }
+  .hero-tag::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 1rem;
+  }
+  .hero h1 span { color: var(--accent); }
+
+  .hero-sub {
+    color: var(--soft); font-size: 1.05rem;
+    line-height: 1.7; margin-bottom: 2rem;
+    max-width: 480px;
+  }
+
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--accent); color: #0A0D14;
+    padding: 0.75rem 1.75rem; border-radius: 8px;
+    font-weight: 700; font-size: 0.9rem;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;
+    transition: all 0.2s; font-family: 'Space Grotesk', sans-serif;
+  }
+  .btn-primary:hover { background: #33DDFF; transform: translateY(-1px); }
+
+  .btn-ghost {
+    border: 1px solid var(--border); color: var(--soft);
+    padding: 0.75rem 1.75rem; border-radius: 8px;
+    font-weight: 500; font-size: 0.9rem;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* DASHBOARD MOCKUP — Hero Signature Element */
+  .dashboard-mockup {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 0 80px rgba(0,212,255,0.08), 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .mock-topbar {
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .mock-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .mock-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.75rem; color: var(--muted); margin-left: 0.5rem;
+  }
+  .mock-body { padding: 1.25rem; }
+  .mock-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-bottom: 1rem; }
+  .mock-kpi {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.75rem;
+  }
+  .mock-kpi-label { font-size: 0.6rem; color: var(--muted); margin-bottom: 0.2rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .mock-kpi-val { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 700; }
+  .mock-kpi-val.cyan { color: var(--accent); }
+  .mock-kpi-val.green { color: var(--accent3); }
+  .mock-kpi-val.purple { color: #A78BFA; }
+
+  .mock-chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 1rem; }
+  .mock-chart {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.75rem; height: 90px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    gap: 4px;
+  }
+  .mock-chart-label { font-size: 0.6rem; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .bar-row { display: flex; gap: 3px; align-items: flex-end; height: 50px; }
+  .bar {
+    flex: 1; border-radius: 2px 2px 0 0;
+    background: var(--accent);
+    opacity: 0.7;
+    animation: barGrow 1s ease-out both;
+  }
+  @keyframes barGrow {
+    from { transform: scaleY(0); transform-origin: bottom; }
+    to { transform: scaleY(1); transform-origin: bottom; }
+  }
+  .mock-table { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .mock-tr { display: grid; grid-template-columns: 2fr 1fr 1fr; padding: 0.4rem 0.7rem; border-bottom: 1px solid var(--border); font-size: 0.65rem; }
+  .mock-tr:last-child { border-bottom: none; }
+  .mock-tr.head { color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+  .mock-tr.body { color: var(--soft); }
+  .badge-green { background: rgba(16,185,129,0.15); color: var(--accent3); padding: 1px 6px; border-radius: 4px; font-size: 0.6rem; }
+  .badge-warn { background: rgba(245,158,11,0.15); color: var(--warn); padding: 1px 6px; border-radius: 4px; font-size: 0.6rem; }
+
+  /* SKILLS STRIP */
+  .skills-strip {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg2);
+    padding: 1rem 2rem;
+    overflow: hidden;
+  }
+  .skills-scroll {
+    display: flex; gap: 2.5rem; align-items: center;
+    animation: scrollX 20s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes scrollX { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .skill-pill {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    color: var(--muted); font-size: 0.82rem; font-weight: 500;
+    flex-shrink: 0;
+  }
+  .skill-pill span { color: var(--accent); }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .section-label::before { content: ''; display: inline-block; width: 20px; height: 1px; background: var(--accent); }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 700; letter-spacing: -0.5px;
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+  .section-desc { color: var(--soft); max-width: 560px; font-size: 1rem; line-height: 1.7; margin-bottom: 3rem; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+  .project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,212,255,0.1);
+  }
+
+  .project-card-top {
+    height: 140px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .project-icon { font-size: 3rem; z-index: 1; }
+  .project-card-top-bg {
+    position: absolute; inset: 0;
+  }
+
+  .project-card-body { padding: 1.5rem; }
+  .project-tag {
+    display: inline-block;
+    background: rgba(0,212,255,0.08); color: var(--accent);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 100px; font-size: 0.7rem; font-weight: 600;
+    padding: 0.2rem 0.75rem; margin-bottom: 0.75rem;
+    letter-spacing: 0.3px;
+  }
+  .project-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.2rem; font-weight: 700;
+    margin-bottom: 1rem; line-height: 1.3;
+  }
+
+  .case-study { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.25rem; }
+  .cs-row { display: grid; grid-template-columns: 80px 1fr; gap: 0.5rem; align-items: baseline; }
+  .cs-label { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; }
+  .cs-label.problem { color: #F87171; }
+  .cs-label.solution { color: var(--accent); }
+  .cs-label.impact { color: var(--accent3); }
+  .cs-text { font-size: 0.83rem; color: var(--soft); line-height: 1.5; }
+
+  .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tech-tag {
+    background: var(--bg3); border: 1px solid var(--border);
+    color: var(--muted); font-size: 0.7rem; font-weight: 500;
+    padding: 0.25rem 0.6rem; border-radius: 4px;
+  }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .exp-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.75rem;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 1rem; align-items: start;
+  }
+  .exp-company { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.2rem; }
+  .exp-role { color: var(--accent); font-size: 0.85rem; font-weight: 500; margin-bottom: 0.75rem; }
+  .exp-points { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+  .exp-points li { color: var(--soft); font-size: 0.875rem; padding-left: 1rem; position: relative; line-height: 1.5; }
+  .exp-points li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 0.75rem; top: 2px; }
+  .exp-date {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 6px; padding: 0.3rem 0.75rem;
+    font-size: 0.72rem; color: var(--muted); font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* SKILLS SECTION */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+  .skill-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem;
+  }
+  .skill-card-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
+  .skill-card-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; margin-bottom: 0.75rem; }
+  .skill-items { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-item {
+    background: var(--bg3); border: 1px solid var(--border);
+    color: var(--soft); font-size: 0.75rem;
+    padding: 0.3rem 0.65rem; border-radius: 4px;
+  }
+
+  /* AVAILABLE FOR WORK */
+  .available-banner {
+    background: linear-gradient(135deg, rgba(0,212,255,0.08), rgba(124,58,237,0.08));
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 16px; padding: 3rem;
+    text-align: center;
+  }
+  .avail-dot {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3);
+    border-radius: 100px; padding: 0.35rem 1rem;
+    font-size: 0.8rem; font-weight: 500; color: var(--accent3);
+    margin-bottom: 1.5rem;
+  }
+  .avail-dot::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; color: var(--accent3); }
+
+  .available-banner h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700; margin-bottom: 0.75rem;
+  }
+  .available-banner p { color: var(--soft); margin-bottom: 2rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+
+  .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.65rem 1.25rem; border-radius: 8px;
+    font-size: 0.875rem; font-weight: 500; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .contact-link.email { background: var(--accent); color: #0A0D14; font-weight: 700; }
+  .contact-link.email:hover { background: #33DDFF; }
+  .contact-link.phone { border: 1px solid var(--border); color: var(--soft); }
+  .contact-link.phone:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    color: var(--muted); font-size: 0.8rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .dashboard-mockup { display: none; }
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    section { padding: 3rem 1.25rem; }
+    .exp-card { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Sanjana Singh</div>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">Available for Freelance Projects</div>
+      <h1>I turn business chaos into <span>smart dashboards</span></h1>
+      <p class="hero-sub">Google Apps Script developer & business automation specialist. I build real tools that real businesses use — from inventory trackers to operational pipelines.</p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn-primary">See My Work ↓</a>
+        <a href="#contact" class="btn-ghost">Hire Me →</a>
+      </div>
+    </div>
+
+    <!-- SIGNATURE: Animated Dashboard Mockup -->
+    <div class="dashboard-mockup">
+      <div class="mock-topbar">
+        <div class="mock-dot" style="background:#F87171"></div>
+        <div class="mock-dot" style="background:#F59E0B"></div>
+        <div class="mock-dot" style="background:#10B981"></div>
+        <span class="mock-title">Operations Dashboard — Live</span>
+      </div>
+      <div class="mock-body">
+        <div class="mock-kpis">
+          <div class="mock-kpi"><div class="mock-kpi-label">Total SKUs</div><div class="mock-kpi-val cyan">2,847</div></div>
+          <div class="mock-kpi"><div class="mock-kpi-label">Stock Wt</div><div class="mock-kpi-val green">184 kg</div></div>
+          <div class="mock-kpi"><div class="mock-kpi-label">Avg Turns</div><div class="mock-kpi-val purple">3.2×</div></div>
+        </div>
+        <div class="mock-chart-row">
+          <div class="mock-chart">
+            <div class="mock-chart-label">Sales (6 months)</div>
+            <div class="bar-row">
+              <div class="bar" style="height:30%;animation-delay:0.1s"></div>
+              <div class="bar" style="height:55%;animation-delay:0.2s"></div>
+              <div class="bar" style="height:40%;animation-delay:0.3s"></div>
+              <div class="bar" style="height:75%;animation-delay:0.4s"></div>
+              <div class="bar" style="height:60%;animation-delay:0.5s"></div>
+              <div class="bar" style="height:90%;animation-delay:0.6s;opacity:1"></div>
+            </div>
+          </div>
+          <div class="mock-chart">
+            <div class="mock-chart-label">Inward Pipeline</div>
+            <div class="bar-row">
+              <div class="bar" style="height:80%;animation-delay:0.15s;background:#7C3AED"></div>
+              <div class="bar" style="height:50%;animation-delay:0.25s;background:#7C3AED"></div>
+              <div class="bar" style="height:65%;animation-delay:0.35s;background:#7C3AED"></div>
+              <div class="bar" style="height:40%;animation-delay:0.45s;background:#7C3AED"></div>
+              <div class="bar" style="height:70%;animation-delay:0.55s;background:#7C3AED"></div>
+            </div>
+          </div>
+        </div>
+        <div class="mock-table">
+          <div class="mock-tr head"><span>Stage</span><span>Items</span><span>Status</span></div>
+          <div class="mock-tr body"><span>Weight Tag</span><span>12</span><span><span class="badge-green">On Track</span></span></div>
+          <div class="mock-tr body"><span>QC Verify</span><span>5</span><span><span class="badge-warn">Pending</span></span></div>
+          <div class="mock-tr body"><span>Payment</span><span>8</span><span><span class="badge-green">Cleared</span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS SCROLLING STRIP -->
+<div class="skills-strip">
+  <div class="skills-scroll">
+    <span class="skill-pill"><span>⚡</span> Google Apps Script</span>
+    <span class="skill-pill"><span>📊</span> Advanced Excel</span>
+    <span class="skill-pill"><span>🗄️</span> Google Sheets</span>
+    <span class="skill-pill"><span>📈</span> Looker Studio</span>
+    <span class="skill-pill"><span>🔗</span> Business Automation</span>
+    <span class="skill-pill"><span>🖥️</span> Web App Development</span>
+    <span class="skill-pill"><span>🐍</span> Python (Basic)</span>
+    <span class="skill-pill"><span>🗃️</span> SQL</span>
+    <span class="skill-pill"><span>📋</span> Dashboard Design</span>
+    <!-- duplicate for seamless loop -->
+    <span class="skill-pill"><span>⚡</span> Google Apps Script</span>
+    <span class="skill-pill"><span>📊</span> Advanced Excel</span>
+    <span class="skill-pill"><span>🗄️</span> Google Sheets</span>
+    <span class="skill-pill"><span>📈</span> Looker Studio</span>
+    <span class="skill-pill"><span>🔗</span> Business Automation</span>
+    <span class="skill-pill"><span>🖥️</span> Web App Development</span>
+    <span class="skill-pill"><span>🐍</span> Python (Basic)</span>
+    <span class="skill-pill"><span>🗃️</span> SQL</span>
+    <span class="skill-pill"><span>📋</span> Dashboard Design</span>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects" style="background: var(--bg2);">
+  <div class="section-inner">
+    <div class="section-label">Featured Work</div>
+    <h2 class="section-title">Projects that solve real problems</h2>
+    <p class="section-desc">Every project below was built for a live business, solving an actual operational pain — not a tutorial exercise.</p>
+
+    <div class="projects-grid">
+
+      <!-- Project 1: Inward FMS -->
+      <div class="project-card">
+        <div class="project-card-top">
+          <div class="project-card-top-bg" style="background: linear-gradient(135deg, rgba(0,212,255,0.08), rgba(124,58,237,0.06))"></div>
+          <span class="project-icon">🏭</span>
+        </div>
+        <div class="project-card-body">
+          <div class="project-tag">Operations Dashboard</div>
+          <div class="project-name">Inward FMS — Supplier Pipeline Tracker</div>
+          <div class="case-study">
+            <div class="cs-row">
+              <span class="cs-label problem">Problem</span>
+              <span class="cs-text">Supplier inward orders tracked manually on paper — no visibility into 11-stage pipeline, delays unnoticed for days</span>
+            </div>
+            <div class="cs-row">
+              <span class="cs-label solution">Solution</span>
+              <span class="cs-text">Built a real-time Kanban dashboard with stage-tracker dots, QC reason breakdown, anomaly alerts, and MD Approval panel with payment countdown</span>
+            </div>
+            <div class="cs-row">
+              <span class="cs-label impact">Impact</span>
+              <span class="cs-text">Management gets instant pipeline visibility; stuck orders flagged automatically before they cause delays</span>
+            </div>
+          </div>
+          <div class="project-tech">
+            <span class="tech-tag">Google Apps Script</span>
+            <span class="tech-tag">Google Sheets</span>
+            <span class="tech-tag">HTML/CSS/JS</span>
+            <span class="tech-tag">Kanban UI</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2: Attendance Dashboard -->
+      <div class="project-card">
+        <div class="project-card-top">
+          <div class="project-card-top-bg" style="background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(0,212,255,0.05))"></div>
+          <span class="project-icon">🕐</span>
+        </div>
+        <div class="project-card-body">
+          <div class="project-tag">HR Automation</div>
+          <div class="project-name">Employee Attendance & OT Dashboard</div>
+          <div class="case-study">
+            <div class="cs-row">
+              <span class="cs-label problem">Problem</span>
+              <span class="cs-text">OT & deficit calculations done manually — errors in payroll, no way to track attendance patterns across 20+ staff</span>
+            </div>
+            <div class="cs-row">
+              <span class="cs-label solution">Solution</span>
+              <span class="cs-text">Automated 625-minute workday logic — early arrivals ignored, half-day/Sunday exclusions handled, net OT computed per employee with visual cards</span>
+            </div>
+            <div class="cs-row">
+              <span class="cs-label impact">Impact</span>
+              <span class="cs-text">Zero manual attendance calculation; HR gets accurate daily/monthly OT reports instantly</span>
+            </div>
+          </div>
+          <div class="project-tech">
+            <span class="tech-tag">Google Apps Script</span>
+            <span class="tech-tag">Google Sheets</span>
+            <span class="tech-tag">Custom Logic</span>
+            <span class="tech-tag">KPI Cards</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3: Customer Entry / Greeter -->
+      <div class="project-card">
+        <div class="project-card-top">
+          <div class="project-card-top-bg" style="background: linear-gradient(135deg, rgba(245,158,11,0.08), rgba(239,68,68,0.05))"></div>
+          <span class="project-icon">🛎️</span>
+        </div>
+        <div class="project-card-body">
+          <div class="project-tag">Customer Operations</div>
+          <div class="project-name">Greeter Dashboard — Customer Entry System</div>
+          <div class="case-study">
+            <div class="cs-row">
+              <span class="cs-label problem">Problem</span>
+              <span class="cs-text">No structured way to track walk-in customers, team assignments, or lost sale reasons — data scattered in notebooks</span>
+            </div>
+            <div class="cs-row">
+              <span class="cs-label solution">Solution</span>
+              <span class="cs-text">3-tab system: live Entry Form with auto team rotation (Teams A-D by date), Pending Entries tracker, and Analytics Dashboard with Sales Lost auto-flagging</span>
+            </div>
+            <div class="cs-row">
+              <span class="cs-label impact">Impact</span>
+              <span class="cs-text">100% customer walk-in data captured digitally; management identifies lost sales patterns weekly</span>
+            </div>
+          </div>
+          <div class="project-tech">
+            <span class="tech-tag">Google Apps Script</span>
+            <span class="tech-tag">Google Forms</span>
+            <span class="tech-tag">Analytics Dashboard</span>
+            <span class="tech-tag">Auto-logic</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">Work History</div>
+    <h2 class="section-title">Where I've built things</h2>
+    <p class="section-desc">Both roles involved real production tools — not just reports or templates.</p>
+
+    <div class="exp-list">
+      <div class="exp-card">
+        <div>
+          <div class="exp-company">Babulal Jewellery, Raipur</div>
+          <div class="exp-role">Junior Data Analyst</div>
+          <ul class="exp-points">
+            <li>Built 5+ end-to-end web apps using Google Apps Script — replacing entirely manual workflows</li>
+            <li>Designed operational dashboards (inventory, inward pipeline, HR, customer entry) used by management daily</li>
+            <li>Automated data pipelines & Google Form integrations — eliminating hours of daily manual data entry</li>
+            <li>Worked directly with business stakeholders to translate operational pain into functional tools</li>
+          </ul>
+        </div>
+        <div class="exp-date">Jan 2026 – Present</div>
+      </div>
+
+      <div class="exp-card">
+        <div>
+          <div class="exp-company">Botivate Services LLP, Raipur</div>
+          <div class="exp-role">MIS Executive</div>
+          <ul class="exp-points">
+            <li>Managed end-to-end data operations using Google Sheets for reporting and business intelligence</li>
+            <li>Built automated trackers and dashboards to reduce manual reporting effort across departments</li>
+            <li>Implemented Google Apps Script automation solutions for workflow efficiency</li>
+          </ul>
+        </div>
+        <div class="exp-date">Jul 2025 – Jan 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background: var(--bg2);">
+  <div class="section-inner">
+    <div class="section-label">Technical Skills</div>
+    <h2 class="section-title">Tools I work with</h2>
+    <p class="section-desc">Strongest in the Google Workspace + Apps Script ecosystem for business automation.</p>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-card-icon">⚡</div>
+        <div class="skill-card-title">Automation & Development</div>
+        <div class="skill-items">
+          <span class="skill-item">Google Apps Script</span>
+          <span class="skill-item">Web App Development</span>
+          <span class="skill-item">Form-Sheet Integration</span>
+          <span class="skill-item">Data Pipelines</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">📊</div>
+        <div class="skill-card-title">Dashboards & Reporting</div>
+        <div class="skill-items">
+          <span class="skill-item">Google Sheets (Advanced)</span>
+          <span class="skill-item">Advanced Excel</span>
+          <span class="skill-item">Looker Studio</span>
+          <span class="skill-item">KPI Cards & Charts</span>
+          <span class="skill-item">Pivot Tables</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">💻</div>
+        <div class="skill-card-title">Programming</div>
+        <div class="skill-items">
+          <span class="skill-item">JavaScript (Apps Script)</span>
+          <span class="skill-item">HTML / CSS</span>
+          <span class="skill-item">SQL (Basic)</span>
+          <span class="skill-item">Python (Basic)</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">🏆</div>
+        <div class="skill-card-title">Certifications</div>
+        <div class="skill-items">
+          <span class="skill-item">Advanced Excel — Tally Brains (2025)</span>
+          <span class="skill-item">Python + Data Science — FRT Pvt. Ltd (2023)</span>
+          <span class="skill-item">B.Tech CSE — CSVTU (2025)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / HIRE ME -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="available-banner">
+      <div class="avail-dot">Open to Freelance Projects</div>
+      <h2>Let's build something useful together</h2>
+      <p>Need a Google Sheets dashboard, automation tool, or custom web app for your business? I've done it in production — I can do it for you.</p>
+      <div class="contact-links">
+        <a href="mailto:sanjanasinghraipur@gmail.com" class="contact-link email">📧 sanjanasinghraipur@gmail.com</a>
+        <a href="tel:+919303297535" class="contact-link phone">📞 +91-93032 97535</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p style="color: var(--muted);">Sanjana Singh · Raipur, Chhattisgarh · Built with Google Apps Script expertise & real-world experience</p>
+</footer>
+
+</body>
+</html>
